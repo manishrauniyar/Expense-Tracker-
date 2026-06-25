@@ -37,7 +37,7 @@ categoriesRouter.post("/", async (req, res, next) => {
 
 categoriesRouter.delete("/:id", async (req, res, next) => {
   try {
-    const userId = (req as AuthRequest).user.id;
+    const userId = (req as unknown as AuthRequest).user.id;
     const result = await prisma.category.deleteMany({ where: { id: req.params.id, userId } });
 
     if (result.count === 0) {

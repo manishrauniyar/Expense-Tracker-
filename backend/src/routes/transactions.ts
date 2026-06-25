@@ -86,7 +86,7 @@ transactionsRouter.post("/", async (req, res, next) => {
 
 transactionsRouter.put("/:id", async (req, res, next) => {
   try {
-    const userId = (req as AuthRequest).user.id;
+    const userId = (req as unknown as AuthRequest).user.id;
     const body = transactionSchema.partial().parse(req.body);
 
     const existing = await prisma.transaction.findFirst({ where: { id: req.params.id, userId } });
@@ -112,7 +112,7 @@ transactionsRouter.put("/:id", async (req, res, next) => {
 
 transactionsRouter.delete("/:id", async (req, res, next) => {
   try {
-    const userId = (req as AuthRequest).user.id;
+    const userId = (req as unknown as AuthRequest).user.id;
     const result = await prisma.transaction.deleteMany({ where: { id: req.params.id, userId } });
 
     if (result.count === 0) {

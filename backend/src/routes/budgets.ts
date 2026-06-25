@@ -2,6 +2,7 @@ import { Prisma } from "../generated/prisma/client.js";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
+
 import { AuthRequest } from "../middleware/auth.js";
 
 export const budgetsRouter = Router();
@@ -61,7 +62,8 @@ budgetsRouter.post("/", async (req, res, next) => {
 
 budgetsRouter.delete("/:id", async (req, res, next) => {
   try {
-    const userId = (req as AuthRequest).user.id;
+    const userId = (req as unknown as AuthRequest).user.id;
+    
     const result = await prisma.budget.deleteMany({ where: { id: req.params.id, userId } });
 
     if (result.count === 0) {
